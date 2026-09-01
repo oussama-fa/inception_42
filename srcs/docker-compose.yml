@@ -1,0 +1,60 @@
+services:
+  mariadb:
+    build: ./requirements/mariadb
+    container_name: mariadb
+    restart: always
+    env_file: .env
+    secrets:
+      - db_password
+    volumes: 
+      - mariadb_volume:/var/lib/mysql
+    networks: 
+      - inception
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    restart: always
+    depends_on:
+      - mariadb
+    env_file: .env
+    secrets:
+      - db_password
+      - wp_admin_password
+    volumes:
+      - wordpress_volume:/var/www/html
+    networks:
+      - inception
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    restart: always
+    depends_on:
+      - mariadb
+      - wordpress
+    env_file: .env
+    networks:
+      - inception
+    ports:
+      - 443:443
+    volumes:
+      - wordpress_volume:/var/www/html
+secrets:
+  db_password:
+    file: ../secrets/db_pass.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin.pass.txt
+networks:
+  inception:
+volumes:
+  mariadb_volume:
+    name: mariadb_volume
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/oufarah/data/db
+  wordpress_volume:
+    name: wordpress_volume
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/oufarah/data/wp
