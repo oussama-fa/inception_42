@@ -21,8 +21,3 @@ fclean: clean
 	# rm -rf $(WORDPRESS_DT)
 	# rm -rf $(MARIADB_DT)
 re: fclean all
-
-ps:
-	docker compose -f $(COMPOSE_FL) ps
-logs:
-	docker compose -f $(COMPOSE_FL) logs -f
