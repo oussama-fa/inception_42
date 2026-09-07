@@ -18,6 +18,4 @@ clean:
 	docker compose -f $(COMPOSE_FL) down --rmi all --volumes
 fclean: clean
 	docker system prune -af
-	# rm -rf $(WORDPRESS_DT)
-	# rm -rf $(MARIADB_DT)
 re: fclean all

@@ -1,5 +1,6 @@
 services:
   mariadb:
+    image: mariadb:oufarah
     build: ./requirements/mariadb
     container_name: mariadb
     restart: always
@@ -11,6 +12,7 @@ services:
     networks: 
       - inception
   wordpress:
+    image: wordpress:oufarah
     build: ./requirements/wordpress
     container_name: wordpress
     restart: always
@@ -25,6 +27,7 @@ services:
     networks:
       - inception
   nginx:
+    image: nginx:oufarah
     build: ./requirements/nginx
     container_name: nginx
     restart: always
